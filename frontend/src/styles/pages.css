@@ -1,0 +1,201 @@
+/* ===== LOGIN / REGISTER PAGES ===== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.auth-page::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  border-radius: 50%;
+}
+.auth-page::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 70%);
+  bottom: -50px; left: -50px;
+  border-radius: 50%;
+}
+.auth-card {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.3s ease;
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+  justify-content: center;
+}
+.auth-logo-icon {
+  width: 44px; height: 44px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 12px rgba(249,115,22,0.35);
+}
+.auth-logo-text { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.auth-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.3rem; }
+.auth-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.8rem; }
+.auth-footer { text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: var(--text-muted); }
+.auth-footer a { color: var(--accent); font-weight: 600; }
+.auth-footer a:hover { text-decoration: underline; }
+
+/* ===== BOOK PARCEL PAGE ===== */
+.book-page { max-width: 640px; margin: 0 auto; }
+.book-page h1 { margin-bottom: 0.4rem; }
+.book-page .subtitle { color: var(--text-muted); margin-bottom: 2rem; }
+.charge-preview {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.charge-preview .charge-label { font-size: 0.85rem; opacity: 0.75; margin-bottom: 0.2rem; }
+.charge-preview .charge-amount { font-size: 2rem; font-weight: 700; }
+.charge-preview .charge-breakdown { font-size: 0.8rem; opacity: 0.65; }
+.tracking-success {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+}
+.tracking-success h3 { color: var(--success); margin-bottom: 0.5rem; }
+.tracking-id-display {
+  font-family: monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  display: inline-block;
+  margin: 0.5rem 0;
+  border: 2px dashed var(--success);
+}
+
+/* ===== MY PARCELS PAGE ===== */
+.my-parcels-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.filter-bar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.filter-bar label { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+.parcels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 480px) {
+  .parcels-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== AGENT PANEL ===== */
+.agent-page { max-width: 900px; margin: 0 auto; }
+.agent-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.agent-header::after {
+  content: '🚚';
+  position: absolute;
+  right: 2rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 4rem;
+  opacity: 0.15;
+}
+.agent-header h1 { margin-bottom: 0.3rem; }
+.agent-header p { opacity: 0.75; }
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.hub-table-wrapper { overflow-x: auto; }
+.hub-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.hub-table th {
+  background: var(--bg);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border);
+}
+.hub-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.hub-table tr:hover td { background: var(--bg); }
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+}
+.status-dot.operational { background: var(--success); }
+.status-dot.non-operational { background: var(--error); }
+
+/* ===== HERO SECTION (Login page background particles) ===== */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: rgba(249,115,22,0.4);
+  border-radius: 50%;
+  animation: float linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
